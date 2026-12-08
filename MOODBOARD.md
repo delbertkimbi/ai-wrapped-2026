@@ -1,23 +1,22 @@
 # AI Wrapped — Moodboard
 
-## Direction: Calm editorial utility
+## Direction: Quiet energy
 
-### Visual references
+Cool, clean, and focused: an airy blue-white canvas, ink typography, one lime accent, and a single abstract orbital illustration. The visual energy comes from the central object and confident type rather than repeated badges, labels, or motion.
 
-- [VIREN Interior Design Studio](https://www.behance.net/gallery/245086679/VIREN-Interior-Design-Studio-Website): restrained palette, editorial type, generous rhythm.
-- [Zita Fernandez portfolio](https://www.gallereee.com/websites/zita-fernandez): warm canvas and a clear, uncluttered typographic introduction.
-- [Recto photography portfolio](https://html.design/download/recto-photography-portfolio-template/): quiet type-led hierarchy and clear information rails.
-- [Minimalism website showcase](https://www.behance.net/gallery/171998121/Minimalism-Website-UI-design): reduced palette and simple page structure.
+### References
 
-These are references for restraint and hierarchy, not layouts to copy. The product uses its own prompt-first interaction and original art.
+- [VIREN Interior Design Studio](https://www.behance.net/gallery/245086679/VIREN-Interior-Design-Studio-Website) — restrained color, editorial type, calm rhythm.
+- [Zita Fernandez portfolio](https://www.gallereee.com/websites/zita-fernandez) — generous whitespace and a clear typographic intro.
+- [Recto photography portfolio](https://html.design/download/recto-photography-portfolio-template/) — clean information hierarchy.
+- [Minimalism website showcase](https://www.behance.net/gallery/171998121/Minimalism-Website-UI-design) — reduce the palette and distractions.
 
-### Design decisions
+### Experience
 
-- Canvas `#F7F7F4`, ink `#20221F`, muted green accent `#D8F17B`, quiet surface `#EEF0E9`.
-- Large readable headline; no tiny overline labels.
-- One primary task: copy a complete, evidence-aware prompt.
-- Progressive disclosure: explain the three steps below the prompt, keep privacy/accuracy notes concise.
-- Lightweight visual: one typographic card; no marquee, background audio, animated record, or decorative roving elements.
-- Responsive layout: two-column intro becomes a simple stacked layout on narrow screens.
+1. Explain the value in one screen.
+2. Put the complete prompt in a readable, selectable field.
+3. On copy, immediately advance to a focused waiting screen with paste instructions.
+4. Let the user return to the prompt without losing their place.
+5. Respect small screens and reduced motion; no sound, marquee, or continuous animations.
 
-See [public/moodboard.svg](public/moodboard.svg) for the visual board.
+See [public/moodboard.svg](public/moodboard.svg) for the original board.
