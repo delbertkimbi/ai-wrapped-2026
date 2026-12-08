@@ -1,11 +1,11 @@
 'use client';
 
 import { useMemo, useRef, useState, type ChangeEvent } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, Check, ChevronLeft, ChevronRight, FileJson2, Heart, LockKeyhole, Music2, Pause, Play, Share2, Sparkles, X } from 'lucide-react';
 import { analyzeConversations, type WrappedReport } from './wrapped';
 
-const rise = { hidden: { opacity: 0, y: 26 }, show: { opacity: 1, y: 0, transition: { duration: .68, ease: [0.22, 1, 0.36, 1] } } };
+const rise: Variants = { hidden: { opacity: 0, y: 26 }, show: { opacity: 1, y: 0, transition: { duration: .68, ease: [0.22, 1, 0.36, 1] } } };
 const pictures = [
   { no: '01', title: 'The numbers that expose you.', icon: '↗' },
   { no: '02', title: 'The questions you forgot.', icon: '☻' },
