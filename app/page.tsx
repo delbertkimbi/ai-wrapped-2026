@@ -14,17 +14,17 @@ Include:
 
 Be honest about what history you can access. If you cannot see my chats, say so and ask me to share an export. Do not invent statistics or memories.`;
 
-type Stage = 'ready' | 'copied' | 'waiting' | 'done';
+type Stage = 'platform' | 'prompt' | 'waiting';
 
 export default function Home() {
-  const [stage, setStage] = useState<Stage>('ready');
+  const [stage, setStage] = useState<Stage>('platform');
+  const [platform, setPlatform] = useState('ChatGPT');
   const promptRef = useRef<HTMLTextAreaElement>(null);
 
   async function copyPrompt() {
     try {
       await navigator.clipboard.writeText(prompt);
       setStage('waiting');
-      window.setTimeout(() => setStage(current => current === 'waiting' ? 'waiting' : current), 0);
     } catch {
       promptRef.current?.select();
       document.execCommand('copy');
@@ -32,15 +32,15 @@ export default function Home() {
     }
   }
 
-  function restart() { setStage('ready'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function restart() { setStage('platform'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-  if (stage === 'waiting' || stage === 'done') return <main className="handoffPage">
-    <header className="nav"><a className="brand" href="#" onClick={restart}>AI WRAPPED <span>2026</span></a><span className="stepCount">STEP 2 OF 2</span></header>
+  if (stage === 'waiting') return <main className="handoffPage">
+    <header className="nav"><a className="brand" href="#" onClick={restart}>AI WRAPPED <span>2026</span></a><span className="stepCount">02 / 02 · PASTE</span></header>
     <section className="handoff">
       <div className="stepVisual"><span className="stepPill"><i/> PROMPT COPIED</span><div className="handoffIcon" aria-hidden="true"><span>↗</span><i>AI</i></div></div>
       <h1>Now, paste it<br/>into your AI.</h1>
-      <p className="handoffText">Open ChatGPT or another AI that can see your conversations. Start a new chat and paste the prompt. We’ll be right here.</p>
-      <div className="pasteHint"><span className="pasteKey">⌘</span><span className="pasteKey">V</span><span>PASTE YOUR PROMPT IN THE CHAT</span></div>
+      <p className="handoffText">Open {platform} in a new chat and paste the prompt. When your Wrapped is ready, come back here.</p>
+      <a className="openAiButton" href={platform === 'ChatGPT' ? 'https://chatgpt.com/' : platform === 'Claude' ? 'https://claude.ai/new' : 'https://gemini.google.com/'} target="_blank" rel="noreferrer">Open {platform} <span>↗</span></a><div className="pasteHint"><span className="pasteKey">⌘</span><span className="pasteKey">V</span><span>THEN PASTE THE PROMPT</span></div>
       <div className="waitCard"><span className="waitDot"/><p><strong>Take your time.</strong><br/>Come back when your Wrapped is ready.</p></div>
       <button className="quietButton" onClick={restart}>← Back to the prompt</button>
     </section>
@@ -48,16 +48,16 @@ export default function Home() {
   </main>;
 
   return <main className="page">
-    <header className="nav"><a className="brand" href="#top">AI WRAPPED <span>2026</span></a><span className="stepCount">STEP 1 OF 2</span></header>
+    <header className="nav"><a className="brand" href="#top">AI WRAPPED <span>2026</span></a><span className="stepCount">{stage === 'platform' ? '01 / 02 · CHOOSE AI' : '02 / 02 · COPY PROMPT'}</span></header>
     <section className="hero" id="top">
-      <div className="heroCopy"><p className="heroLabel">YOUR YEAR WITH AI</p><h1>Make your year<br/>make <em>sense.</em></h1><p className="lede">Get the highlights, the habits, and a lovingly honest roast. One prompt gets your AI Wrapped started.</p><button className="primaryButton" onClick={()=>document.getElementById('prompt')?.scrollIntoView({behavior:'smooth'})}>Get started <span>↓</span></button></div>
+      <div className="heroCopy"><p className="heroLabel">2026 AI WRAPPED · PROMPT ROUTE</p><h1>{stage === 'platform' ? <>Your year with AI.<br/><em>All in one prompt.</em></> : <>Your prompt is<br/><em>ready.</em></>}</h1><p className="lede">{stage === 'platform' ? 'Pick the AI you use. We’ll give you one prompt to copy, paste, and get your personal year in review.' : `Use ${platform}? Copy your prompt and paste it into a new chat to get your AI Wrapped.`}</p>{stage === 'platform' && <button className="primaryButton" onClick={()=>document.getElementById('prompt')?.scrollIntoView({behavior:'smooth'})}>Choose your AI <span>↓</span></button>}</div>
       <div className="art" aria-hidden="true"><div className="artGlow"/><div className="artOrb orbOne"/><div className="artOrb orbTwo"/><div className="artCore"><span>YOUR<br/>YEAR</span><i>in AI</i></div><div className="artOrbit orbitA"/><div className="artOrbit orbitB"/></div>
     </section>
-    <section className="promptSection" id="prompt"><div className="promptHeading"><div><p className="sectionLabel">THE ONLY THING YOU NEED</p><h2>Copy this prompt.</h2><p>Then paste it into an AI that can access your conversation history.</p></div><div className="promptNumber">01<span> / 02</span></div></div>
+    <section className="promptSection" id="prompt"><div className="promptHeading"><div><p className="sectionLabel">STEP 1 · CHOOSE YOUR AI</p><h2>Where do you chat?</h2><p>Select a platform. We’ll tailor the prompt instructions for it.</p></div><div className="promptNumber">01<span> / 02</span></div></div><div className="platforms">{['ChatGPT','Claude','Gemini'].map(name=><button key={name} className={platform===name?'selected':''} onClick={()=>setPlatform(name)}>{name}<span>{platform===name?'✓':'↗'}</span></button>)}</div><div className="promptHeading promptHeadingSecond"><div><p className="sectionLabel">STEP 2 · COPY & PASTE</p><h2>Your prompt is ready.</h2><p>Copy it, open {platform}, and paste it into a new chat.</p></div><div className="promptNumber">02<span> / 02</span></div></div>
       <div className="promptBox"><textarea ref={promptRef} aria-label="AI Wrapped prompt" value={prompt} readOnly onFocus={e=>e.currentTarget.select()}/><div className="promptActions"><span>READY WHEN YOU ARE</span><button onClick={()=>void copyPrompt()}><span>Copy prompt</span><b>↗</b></button></div></div>
-      <p className="privacyLine"><span>◉</span> Your chats stay with your AI. This page never receives your history.</p>
+      <p className="privacyLine"><span>◉</span> Your chats stay with {platform}. This page never receives your history.</p>
     </section>
-    <section className="howSection"><div className="howTitle"><p className="sectionLabel">THEN, YOU’RE OFF</p><h2>Two small steps.<br/><em>One big recap.</em></h2></div><div className="miniSteps"><div><span>01</span><p><strong>Copy</strong> the prompt above.</p></div><div><span>02</span><p><strong>Paste</strong> it into your AI. Come back when it’s done.</p></div></div></section>
+    
     <footer><a className="brand" href="#top">AI WRAPPED <span>2026</span></a><span>MADE FOR A MORE THOUGHTFUL YEAR WITH AI.</span><a href="#top">Back to top ↑</a></footer>
   </main>;
 }
