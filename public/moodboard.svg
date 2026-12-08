@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<rect width="1400" height="900" fill="#f7f7f4"/>
+<text x="74" y="70" font-family="Arial,sans-serif" font-size="15" letter-spacing="3" fill="#737771">AI WRAPPED · VISUAL DIRECTION</text>
+<text x="74" y="145" font-family="Arial,sans-serif" font-size="56" font-weight="600" fill="#20221f">Calm editorial utility</text>
+<text x="76" y="184" font-family="Arial,sans-serif" font-size="18" fill="#747771">Less interface noise. One clear action. A useful prompt, ready to copy.</text>
+<rect x="74" y="230" width="500" height="360" rx="8" fill="#fff" stroke="#e2e4df"/>
+<text x="104" y="278" font-family="Arial,sans-serif" font-size="13" fill="#747771">01 — COLOR</text>
+<rect x="104" y="305" width="95" height="95" rx="6" fill="#f7f7f4" stroke="#e2e4df"/><text x="104" y="426" font-family="monospace" font-size="12" fill="#555">Canvas</text><text x="104" y="446" font-family="monospace" font-size="11" fill="#777">#F7F7F4</text>
+<rect x="220" y="305" width="95" height="95" rx="6" fill="#20221f"/><text x="220" y="426" font-family="monospace" font-size="12" fill="#555">Ink</text><text x="220" y="446" font-family="monospace" font-size="11" fill="#777">#20221F</text>
+<rect x="336" y="305" width="95" height="95" rx="6" fill="#d8f17b"/><text x="336" y="426" font-family="monospace" font-size="12" fill="#555">Accent</text><text x="336" y="446" font-family="monospace" font-size="11" fill="#777">#D8F17B</text>
+<rect x="452" y="305" width="95" height="95" rx="6" fill="#eef0e9"/><text x="452" y="426" font-family="monospace" font-size="12" fill="#555">Surface</text><text x="452" y="446" font-family="monospace" font-size="11" fill="#777">#EEF0E9</text>
+<text x="104" y="520" font-family="Arial,sans-serif" font-size="14" fill="#5d625b">Use color only to clarify the action or reassure.</text>
+<rect x="600" y="230" width="726" height="360" rx="8" fill="#fff" stroke="#e2e4df"/>
+<text x="632" y="278" font-family="Arial,sans-serif" font-size="13" fill="#747771">02 — TYPE &amp; HIERARCHY</text>
+<text x="632" y="355" font-family="Arial,sans-serif" font-size="46" font-weight="600" letter-spacing="-2" fill="#20221f">Your year with AI, wrapped.</text>
+<text x="635" y="398" font-family="Arial,sans-serif" font-size="17" fill="#646861">A short explanation. One obvious next step. Comfortable line length.</text>
+<rect x="635" y="435" width="300" height="55" rx="5" fill="#20221f"/><text x="662" y="469" font-family="Arial,sans-serif" font-size="15" font-weight="600" fill="#fff">Copy prompt</text>
+<text x="966" y="468" font-family="monospace" font-size="12" fill="#737771">Readable labels · never tiny eyebrow text</text>
+<rect x="74" y="620" width="1252" height="204" rx="8" fill="#fff" stroke="#e2e4df"/>
+<text x="104" y="668" font-family="Arial,sans-serif" font-size="13" fill="#747771">03 — INTERACTION PRINCIPLES</text>
+<text x="104" y="725" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#20221f">Progressive</text><text x="104" y="756" font-family="Arial,sans-serif" font-size="15" fill="#646861">Show only what helps the next step.</text>
+<text x="480" y="725" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#20221f">Responsive</text><text x="480" y="756" font-family="Arial,sans-serif" font-size="15" fill="#646861">Stack naturally, preserve comfortable type.</text>
+<text x="856" y="725" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#20221f">Motion-light</text><text x="856" y="756" font-family="Arial,sans-serif" font-size="15" fill="#646861">Feedback only for copy success and focus.</text>
+<text x="74" y="864" font-family="monospace" font-size="11" fill="#858981">REFERENCE: editorial portfolio restraint · modern document tools · prompt-first product interfaces</text>
+</svg>
